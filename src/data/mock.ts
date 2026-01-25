@@ -27,7 +27,7 @@ export const BARBERS: Barber[] = [
     { id: 2, name: 'André "Navalha"', specialty: 'Barba & Design', image: 'https://images.unsplash.com/photo-1618077360395-f3068be8e001?auto=format&fit=crop&q=80&w=400' },
     { id: 3, name: 'Felipe "Fade"', specialty: 'Degradê & Moderno', image: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&q=80&w=400' },
     { id: 4, name: 'Roberto "Tesoura"', specialty: 'Acabamentos', image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=400' },
-    { id: 5, name: 'Dileno "Style"', specialty: 'Coloração & Tratamentos', image: './public/dileno.png'},
+    { id: 5, name: 'Dileno "Style"', specialty: 'Coloração & Tratamentos', image: '/public/dileno.png'},
 ];
 
 export const SERVICES: Service[] = [
@@ -42,7 +42,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const PRODUCTS: Product[] = [
-    { id: 1, name: 'Pomada Modeladora', price: 45.00, image: './public/pomada-modeladora.png', description: 'Alta fixação e brilho moderado.' },
-    { id: 2, name: 'Óleo Para Barba', price: 35.00, image: './public/oleoparabarba.jpg', description: 'Hidrata e macia os fios.' }, // Using placeholder images
-    { id: 3, name: 'Loção Pós-Barba', price: 30.00, image: './public/locaoposbarba.jpg', description: 'Refrescante e cicatrizante.' },
+    { id: 1, name: 'Pomada Modeladora', price: 45.00, image: '/public/pomada-modeladora.png', description: 'Alta fixação e brilho moderado.' },
+    { id: 2, name: 'Óleo Para Barba', price: 35.00, image: '/public/oleoparabarba.jpg', description: 'Hidrata e macia os fios.' }, // Usando imagens de espaço reservado
+    { id: 3, name: 'Loção Pós-Barba', price: 30.00, image: '/public/locaoposbarba.jpg', description: 'Refrescante e cicatrizante.' },
 ];
