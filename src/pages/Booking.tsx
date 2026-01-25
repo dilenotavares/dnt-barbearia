@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useBooking } from '../context/useBooking';
 import { BARBERS, SERVICES } from '../data/mock';
 import { Calendar, Scissors, User, ChevronRight } from 'lucide-react';
-import { format, addDays, startOfToday } from 'date-fns';
+import { format, addDays, startOfToday, isToday } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 const Booking = () => {
@@ -20,11 +20,24 @@ const Booking = () => {
     const dates = Array.from({ length: 7 }, (_, i) => addDays(startOfToday(), i));
 
     // Generate time slots (08:00 - 20:00, 30 min intervals)
-    const timeSlots = [];
+    const allTimeSlots = [];
     for (let i = 8; i < 20; i++) {
-        timeSlots.push(`${i.toString().padStart(2, '0')}:00`);
-        timeSlots.push(`${i.toString().padStart(2, '0')}:30`);
+        allTimeSlots.push(`${i.toString().padStart(2, '0')}:00`);
+        allTimeSlots.push(`${i.toString().padStart(2, '0')}:30`);
     }
+
+    const timeSlots = allTimeSlots.filter(time => {
+        if (isToday(selectedDate)) {
+            const [slotHour, slotMinute] = time.split(':').map(Number);
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+
+            if (slotHour < currentHour) return false;
+            if (slotHour === currentHour && slotMinute <= currentMinute) return false;
+        }
+        return true;
+    });
 
     const handleNext = () => {
         if (step === 1 && selectedBarberId) setStep(2);
