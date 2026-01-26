@@ -11,7 +11,7 @@ const Home = () => {
             <section className="relative h-[600px] bg-vintage-blue flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0 opacity-40">
                     <img
-                        src="src/assets/bg-barber.png"
+                        src="/bg-barber.png"
                         alt="Barbershop Interior"
                         className="w-full h-full object-cover"
                     />
