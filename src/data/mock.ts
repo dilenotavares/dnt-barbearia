@@ -42,7 +42,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const PRODUCTS: Product[] = [
-    { id: 1, name: 'Pomada Modeladora', price: 45.00, image: '/public/pomada-modeladora.png', description: 'Alta fixação e brilho moderado.' },
-    { id: 2, name: 'Óleo Para Barba', price: 35.00, image: '/public/oleoparabarba.jpg', description: 'Hidrata e macia os fios.' }, // Usando imagens de espaço reservado
-    { id: 3, name: 'Loção Pós-Barba', price: 30.00, image: '/public/locaoposbarba.jpg', description: 'Refrescante e cicatrizante.' },
+    { id: 1, name: 'Pomada Modeladora', price: 45.00, image: '/pomada-modeladora.png', description: 'Alta fixação e brilho moderado.' },
+    { id: 2, name: 'Óleo Para Barba', price: 35.00, image: '/oleoparabarba.jpg', description: 'Hidrata e macia os fios.' }, // Usando imagens de espaço reservado
+    { id: 3, name: 'Loção Pós-Barba', price: 30.00, image: '/locaoposbarba.jpg', description: 'Refrescante e cicatrizante.' },
 ];
