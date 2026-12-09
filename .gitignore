@@ -1,3 +1,7 @@
+# Ignora todos arquivos .md
+*.md
+
+
 # Logs
 logs
 *.log

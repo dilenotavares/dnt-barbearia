@@ -5,8 +5,22 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    @apply bg-vintage-white text-vintage-dark font-sans;
+    @apply bg-vintage-white text-vintage-dark font-sans antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
   }
 
   h1,
@@ -17,14 +31,53 @@
   h6 {
     @apply font-serif;
   }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-vintage-red text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-red-700 transition-colors uppercase tracking-wider font-serif;
+    @apply bg-vintage-red text-white font-bold py-3 px-6 min-h-[44px] rounded-lg shadow-md hover:bg-red-700 transition-colors uppercase tracking-wider font-serif inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-vintage-red;
   }
 
   .btn-secondary {
-    @apply bg-vintage-blue text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-blue-900 transition-colors uppercase tracking-wider font-serif;
+    @apply bg-vintage-blue text-white font-bold py-3 px-6 min-h-[44px] rounded-lg shadow-md hover:bg-blue-900 transition-colors uppercase tracking-wider font-serif inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-vintage-blue;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 }

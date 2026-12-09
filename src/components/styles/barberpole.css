@@ -1,33 +1,17 @@
-/*.barberpole {
-    background-image: linear-gradient(
-        45deg,
-        #C41E3A 25%,
-        #FFFFFF 25%,
-        #FFFFFF 50%,
-        #002147 50%,
-        #002147 75%,
-        #FFFFFF 75%,
-        #FFFFFF 100%
-    );
-    background-size: 40px 40px;
-} */
 .barberpole {
-  width: 200; /* Ajuste a largura conforme necessário */
-  height: 200; /* Ajuste a altura conforme necessário */
-  background: repeating-linear-gradient(45deg,
-    #fff, /* Branco */
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
     #fff 20px,
-    #c41e3a 20px, /* Vermelho (um tom de carmim rosa comum em postes de barbearia) */
+    #c41e3a 20px,
     #e41e3a 40px,
     #fff 40px,
     #fff 60px,
-    #002147 60px, /* Azul (um tom de azul cola comum em postes de barbearia) */
+    #002147 60px,
     #002147 80px
-  ); /* */
-  background-size: 100% 180px; /* Controla o tamanho da repetição. Ajuste para um efeito espiral mais suave, se necessário. */
-  animation: spin 3s linear infinite; /* Animação de rotação */
-  border: 1px solid #333; /* Opcional: borda para o poste */
-  border-radius: 5px; /* Opcional: cantos arredondados */
+  );
+  background-size: 100% 180px;
+  animation: spin 3s linear infinite;
 }
 
 @keyframes spin {
@@ -35,6 +19,12 @@
     background-position-y: 0;
   }
   to {
-    background-position-y: 180px; /* Move o fundo verticalmente para criar a ilusão de rotação */
+    background-position-y: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barberpole {
+    animation: none;
   }
 }
